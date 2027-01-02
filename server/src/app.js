@@ -4,10 +4,16 @@ import helmet from "helmet";
 import webhookRoutes from "./routes/webhookRoutes.js";
 import errorHandler from "./middleware/errorHandler.js";
 import authRoutes from "./routes/authRoutes.js";
+import incidentRoutes from "./routes/incidentRoutes.js";
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173", credentials: true }));
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 app.get("/api/health", (req, res) => {
@@ -23,6 +29,7 @@ app.use("/api/webhooks", webhookRoutes);
 
 app.use("/api/auth", authRoutes);
 
+app.use("/api/incidents", incidentRoutes);
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Not Found" });
 });

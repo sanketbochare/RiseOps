@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
-import ProtectedRoute from "./components/protectedRoute";
+import ProtectedRoute from "./components/ProtectedRoute";
 import AppLayout from "./layouts/AppLayout";
 import AuthPage from "./pages/authPage";
-import AlertSimulator from "./components/AlertSimulator";
+import DashboardPage from "./pages/DashboardPage";
 
 export default function App() {
   return (
@@ -19,7 +19,8 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<AlertSimulator />} />
+            <Route index element={<DashboardPage />} />
+            <Route path="incidents/:id" element={<div>Incident Detail Workspace (Next)</div>} />
             <Route path="services" element={<div>Services Registry (Next)</div>} />
             <Route path="handoffs" element={<div>Handoff Center (Next)</div>} />
           </Route>
