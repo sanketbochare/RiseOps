@@ -5,6 +5,7 @@ import webhookRoutes from "./routes/webhookRoutes.js";
 import errorHandler from "./middleware/errorHandler.js";
 import authRoutes from "./routes/authRoutes.js";
 import incidentRoutes from "./routes/incidentRoutes.js";
+import serviceRoutes from "./routes/serviceRoutes.js";
 const app = express();
 
 app.use(helmet());
@@ -30,6 +31,9 @@ app.use("/api/webhooks", webhookRoutes);
 app.use("/api/auth", authRoutes);
 
 app.use("/api/incidents", incidentRoutes);
+
+app.use("/api/services", serviceRoutes);
+
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Not Found" });
 });
