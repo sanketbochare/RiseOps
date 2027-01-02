@@ -3,7 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import webhookRoutes from "./routes/webhookRoutes.js";
 import errorHandler from "./middleware/errorHandler.js";
-
+import authRoutes from "./routes/authRoutes.js";
 const app = express();
 
 app.use(helmet());
@@ -21,6 +21,7 @@ app.get("/api/health", (req, res) => {
 // Routes
 app.use("/api/webhooks", webhookRoutes);
 
+app.use("/api/auth", authRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Not Found" });

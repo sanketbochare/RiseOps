@@ -29,16 +29,16 @@ const HandoffSchema = new mongoose.Schema(
     requestedAt: { type: Date, default: Date.now },
     respondedAt: { type: Date, default: null },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Enforce no self-handoff
 HandoffSchema.pre("save", function (next) {
   if (this.fromEngineer.equals(this.toEngineer)) {
-    this.status = "Rejected";
-    this.rejectionReason = "Self-handoff not allowed";
+    return next(new Error("Self-handoff is not allowed"));
   }
   next();
 });
 
-export default mongoose.models.Handoff || mongoose.model("Handoff", HandoffSchema);
+export default mongoose.models.Handoff ||
+  mongoose.model("Handoff", HandoffSchema);
