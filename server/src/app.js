@@ -1,6 +1,8 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
+import webhookRoutes from "./routes/webhookRoutes.js";
+import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
 
@@ -12,8 +14,18 @@ app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
     message: "RiseOps API is running",
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
   });
 });
+
+// Routes
+app.use("/api/webhooks", webhookRoutes);
+
+
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: "Not Found" });
+});
+
+app.use(errorHandler);
 
 export default app;
