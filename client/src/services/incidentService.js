@@ -9,4 +9,8 @@ export const incidentService = {
     return api.get("/incidents", { params });
   },
   getStats: () => api.get("/incidents/stats"),
+  getById: (id) => api.get(`/incidents/${id}`),
+  updateStatus: (id, status) => api.patch(`/incidents/${id}/status`, { status }),
+  addNote: (id, payload) => api.post(`/incidents/${id}/notes`, payload),
+  resolve: (id, payload) => api.post(`/incidents/${id}/resolve`, payload),
 };

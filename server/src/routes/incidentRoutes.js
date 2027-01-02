@@ -1,13 +1,28 @@
 import { Router } from "express";
 import authMiddleware from "../middleware/authMiddleware.js";
-import { listIncidents, dashboardStats } from "../controllers/incidentController.js";
+import validate from "../middleware/validate.js";
+import {
+  updateStatusSchema,
+  addNoteSchema,
+  resolveIncidentSchema,
+} from "../validators/incidentValidator.js";
+import {
+  listIncidents,
+  dashboardStats,
+  getIncidentDetail,
+  updateIncidentStatus,
+  createInvestigationNote,
+  resolveIncidentHandler,
+} from "../controllers/incidentController.js";
 
 const router = Router();
-
 router.use(authMiddleware);
 
-// Keep /stats ABOVE /:id when we add detail routes so "stats" isn't treated as an ID
 router.get("/stats", dashboardStats);
 router.get("/", listIncidents);
+router.get("/:id", getIncidentDetail);
+router.patch("/:id/status", validate(updateStatusSchema, "body"), updateIncidentStatus);
+router.post("/:id/notes", validate(addNoteSchema, "body"), createInvestigationNote);
+router.post("/:id/resolve", validate(resolveIncidentSchema, "body"), resolveIncidentHandler);
 
 export default router;
